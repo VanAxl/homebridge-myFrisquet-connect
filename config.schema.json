@@ -3,14 +3,14 @@
   "pluginType": "platform",
   "singular": true,
   "headerDisplay": "Exposes each heating zone of a Frisquet Connect boiler as a HomeKit thermostat, plus the outside temperature probe if one is fitted. Uses the same account as the Frisquet Connect mobile app.",
-  "footerDisplay": "Eve history graphs were removed in 0.12, along with the `historyInterval` and `historyDisabled` settings. For a detailed description, see the [GitHub repository](https://github.com/mgcrea/homebridge-frisquet-connect).",
+  "footerDisplay": "Eve history graphs were removed in 0.12, along with the `historyInterval` and `historyDisabled` settings. For a detailed description, see the [GitHub repository](https://github.com/VanAxl/homebridge-myFrisquet-connect).",
   "schema": {
     "type": "object",
     "properties": {
       "name": {
         "title": "Name",
         "type": "string",
-        "default": "Frisquet Connect",
+        "default": "myFrisquet Connect",
         "description": "Shown in the Homebridge logs. Has no effect on accessory names."
       },
       "email": {

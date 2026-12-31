@@ -1,24 +1,19 @@
 <!-- markdownlint-disable MD033 MD041 -->
 
-# homebridge-frisquet-connect
+# homebridge-myFrisquet-connect
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/homebridge-frisquet-connect">
-    <img src="https://img.shields.io/npm/v/homebridge-frisquet-connect.svg?style=for-the-badge" alt="npm version" />
+  <a href="https://github.com/VanAxl/homebridge-myFrisquet-connect/blob/master/LICENSE">
+    <img src="https://img.shields.io/github/license/VanAxl/homebridge-myFrisquet-connect.svg?style=for-the-badge" alt="license" />
   </a>
-  <a href="https://www.npmjs.com/package/homebridge-frisquet-connect">
-    <img src="https://img.shields.io/npm/dt/homebridge-frisquet-connect.svg?style=for-the-badge" alt="npm total downloads" />
-  </a>
-  <a href="https://www.npmjs.com/package/homebridge-frisquet-connect">
-    <img src="https://img.shields.io/npm/dm/homebridge-frisquet-connect.svg?style=for-the-badge" alt="npm monthly downloads" />
-  </a>
-  <a href="https://github.com/mgcrea/homebridge-frisquet-connect/blob/master/LICENSE">
-    <img src="https://img.shields.io/npm/l/homebridge-frisquet-connect.svg?style=for-the-badge" alt="license" />
-  </a>
-  <a href="https://github.com/mgcrea/homebridge-frisquet-connect/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/mgcrea/homebridge-frisquet-connect/ci.yml?branch=master&style=for-the-badge" alt="build status" />
+  <a href="https://github.com/VanAxl/homebridge-myFrisquet-connect/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/VanAxl/homebridge-myFrisquet-connect/ci.yml?branch=master&style=for-the-badge" alt="build status" />
   </a>
 </p>
+
+> A fork of [mgcrea/homebridge-frisquet-connect](https://github.com/mgcrea/homebridge-frisquet-connect)
+> by Olivier Louvignes. It adds the fix that makes HomeKit changes reach the
+> boiler, plus boost, hot water and holiday mode.
 
 ---
 
@@ -49,11 +44,18 @@ if your boiler has one — becomes a temperature sensor.
 
 ## Installation
 
-Search for **Frisquet Connect** in the Homebridge UI, or:
+The package is `homebridge-myfrisquet-connect`. It is not on npm yet, so build
+it from this repository and install the tarball:
 
 ```sh
-npm install -g homebridge-frisquet-connect
+pnpm install
+pnpm build
+npm pack
+npm install -g ./homebridge-myfrisquet-connect-*.tgz
 ```
+
+It registers the same `FrisquetConnect` platform as the original plugin, so
+uninstall `homebridge-frisquet-connect` first rather than running both.
 
 ## Configuration
 

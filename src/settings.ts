@@ -11,6 +11,6 @@ export const PLATFORM_NAME = "FrisquetConnect";
  * FROZEN, for the same reason — it is half of the pair passed to
  * `registerPlatformAccessories` / `unregisterPlatformAccessories`.
  */
-export const PLUGIN_NAME = "homebridge-frisquet-connect";
+export const PLUGIN_NAME = "homebridge-myfrisquet-connect";
 
 export const MANUFACTURER = "Frisquet";

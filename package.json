@@ -1,15 +1,18 @@
 {
-  "name": "homebridge-frisquet-connect",
-  "displayName": "Frisquet Connect",
+  "name": "homebridge-myfrisquet-connect",
+  "displayName": "myFrisquet Connect",
   "version": "0.12.1",
   "description": "Homebridge plugin for Frisquet Connect boilers, exposing every heating zone as a HomeKit thermostat",
   "author": "Olivier Louvignes <olivier@mgcrea.io>",
+  "contributors": [
+    "VanAxl (https://github.com/VanAxl)"
+  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mgcrea/homebridge-frisquet-connect.git"
+    "url": "git+https://github.com/VanAxl/homebridge-myFrisquet-connect.git"
   },
-  "homepage": "https://github.com/mgcrea/homebridge-frisquet-connect#readme",
-  "bugs": "https://github.com/mgcrea/homebridge-frisquet-connect/issues",
+  "homepage": "https://github.com/VanAxl/homebridge-myFrisquet-connect#readme",
+  "bugs": "https://github.com/VanAxl/homebridge-myFrisquet-connect/issues",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
