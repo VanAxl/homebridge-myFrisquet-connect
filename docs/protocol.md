@@ -173,13 +173,13 @@ write coalescer exists to exploit.
 
 `MODE_DERO` carries no zone suffix in either of the two community clients that
 send it, so it is taken to apply to the boiler as a whole. It reads back per
-zone, as `DERO: true` with `MODE` set to the forced mode. Not verified here.
+zone, as `DERO: true` with `MODE` set to the forced mode. The Frisquet app
+offers it the same way, for every zone at once.
 
 Holiday mode has no key of its own: `MODE_VACANCES` is derived by the boiler
 from the two dates, which are sent together. Both at `"0"` cancel the holiday.
 These two keys come from
-[TheGui01/Frisquet-connect-for-home-assistant](https://github.com/TheGui01/Frisquet-connect-for-home-assistant)
-and have not been verified here.
+[TheGui01/Frisquet-connect-for-home-assistant](https://github.com/TheGui01/Frisquet-connect-for-home-assistant).
 
 ### What has actually been verified
 
@@ -197,6 +197,22 @@ That confirms the endpoint, the `[{cle, valeur}]` body, string-valued fields,
 and the `numero` suffix — for both a setpoint and an enum. `CONS_RED_Z{n}`,
 `CONS_HG_Z{n}` and `ACTIVITE_BOOST_Z{n}` follow the same pattern from the same
 source but have not been individually exercised.
+
+The remaining keys were then checked on a second boiler (two zones, hot water,
+boost available), by sending each order from HomeKit and reading the result in
+the Frisquet app:
+
+| Key | Result |
+| --- | --- |
+| setpoint of the active mode | new target shown in the app ✓ |
+| `SELECTEUR_Z{n}` | hors-gel (8), then back to auto (5) ✓ |
+| `ACTIVITE_BOOST_Z{n}` | on, then off ✓ |
+| `MODE_ECS` | switched to Eco (1) and to Eco + (3) ✓ |
+| `MODE_DERO` | `7` forced réduit on every zone, `0` ended it ✓ |
+| `DATE_DEP_VACANCES` + `DATE_RET_VACANCES` | holiday on with a return date, then cancelled with `0`/`0` ✓ |
+
+Not individually exercised: `CONS_RED_Z{n}` and `CONS_HG_Z{n}`, `MODE_ECS` Stop
+(5), and `MODE_DERO` with `6`.
 
 A wrong `cle` is accepted with a 200 and then silently dropped, which is why the
 probe diffs the whole `carac_zone` rather than trusting the status code. If a

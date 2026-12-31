@@ -165,11 +165,12 @@ they call is covered in pure form.
 - **Changing a setpoint is permanent, not a temporary boost.** It edits the
   scheduled setpoint rather than creating a dérogation, so the change persists
   until you change it back.
-- **Some write keys are inferred.** Setting a temperature and setting a mode are
-  both verified against a real boiler; the reduced, frost-protection and boost
-  keys follow the same confirmed pattern but have not been individually tested.
-  They are all isolated in `src/api/orders.ts`, and `scripts/probe.ts` will tell
-  you in one run if any of them is wrong.
+- **A few write keys are still inferred.** Setting a temperature, setting a
+  mode, boost, hot water, the dérogation and holiday mode have all been checked
+  on a real boiler against the Frisquet app. The reduced and frost-protection
+  setpoints, the hot water Stop mode and a Confort dérogation follow the same
+  confirmed pattern but have not been individually tested. They are all isolated
+  in `src/api/orders.ts`.
 - **The boiler is slow.** It uplinks its state every few minutes, so a change
   made at the physical panel can take a poll interval to appear. Changes made
   from HomeKit are confirmed within seconds.
@@ -180,9 +181,7 @@ they call is covered in pure form.
   then shows on once that holiday has begun.
 - **The dérogation covers the whole boiler.** Its order names no zone, so it
   applies to every zone following its schedule, and to none set to a permanent
-  mode.
-- **The holiday, hot water and dérogation orders are not verified.** They come from another
-  community client and have not been confirmed against a real boiler here.
+  mode. The Frisquet app works the same way.
 - **Not exposed:** the weekly schedule and energy consumption.
 - **No Eve history.** The `fakegato-history` integration was removed in 0.12
   along with the `historyInterval` and `historyDisabled` settings.

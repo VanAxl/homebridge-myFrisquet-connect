@@ -22,10 +22,13 @@ import type { ZoneState } from "./types.js";
  *   - CONS_CONF_Z1  190 → 195 → 190, echoed back on the next read.
  *   - SELECTEUR_Z1  8 → 5 → 8, echoed back on the next read.
  *
+ * Confirmed on a second boiler, from HomeKit and read back in the Frisquet app:
+ * ACTIVITE_BOOST_Z*, MODE_ECS, MODE_DERO (7 and 0), and DATE_DEP_VACANCES with
+ * DATE_RET_VACANCES (set, then 0/0).
+ *
  * Following the same pattern but not individually exercised: CONS_RED_Z*,
- * CONS_HG_Z*, ACTIVITE_BOOST_Z*, MODE_ECS, MODE_DERO, DATE_DEP_VACANCES and
- * DATE_RET_VACANCES. A wrong `cle` is accepted with a 200 and then
- * silently dropped, which is why the probe diffs the whole `carac_zone` instead
+ * CONS_HG_Z*, MODE_ECS Stop and MODE_DERO 6. A wrong `cle` is accepted with a
+ * 200 and then silently dropped, which is why the probe diffs the whole `carac_zone` instead
  * of trusting the status code — re-run it if a write ever appears to do nothing.
  * ---------------------------------------------------------------------------
  */
