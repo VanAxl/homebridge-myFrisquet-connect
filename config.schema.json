@@ -110,7 +110,15 @@
         "title": "Expose holiday mode",
         "type": "boolean",
         "default": false,
-        "description": "Adds a read-only occupancy sensor that is triggered while holiday mode is active."
+        "description": "Adds a switch for holiday mode. On starts a holiday today, off cancels it."
+      },
+      "holidayDays": {
+        "title": "Holiday length (days)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 1,
+        "maximum": 365,
+        "description": "How long a holiday started from HomeKit lasts. The boiler resumes by itself after that; turning the switch off ends it sooner."
       },
       "debug": {
         "title": "Verbose logging",
@@ -165,7 +173,13 @@
             "functionBody": "return model.exposeHotWater === true;"
           }
         },
-        "exposeHoliday"
+        "exposeHoliday",
+        {
+          "key": "holidayDays",
+          "condition": {
+            "functionBody": "return model.exposeHoliday === true;"
+          }
+        }
       ]
     },
     {

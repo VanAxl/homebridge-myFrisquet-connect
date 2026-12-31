@@ -3,6 +3,7 @@ import { redact } from "./auth.js";
 import { BASE_URL, REQUEST_TIMEOUT_MS, SITE_PATH, USER_AGENT } from "./const.js";
 import { ApiError, AuthenticationError, ServiceUnavailableError } from "./errors.js";
 import {
+  buildHolidayRequest,
   buildHotWaterModeRequest,
   buildZoneOrderRequest,
   type OrderRequest,
@@ -10,6 +11,7 @@ import {
 } from "./orders.js";
 import type { RequestPacer } from "./pacer.js";
 import { siteSchema, type Site, type ZoneState } from "./types.js";
+import type { HolidayWindow } from "../util/holiday.js";
 
 export type ClientOptions = {
   auth: FrisquetConnectAuth;
@@ -53,6 +55,11 @@ export class FrisquetConnectClient {
   /** Select one of the site's `modes_ecs`. */
   async sendHotWaterMode(siteId: string, mode: number): Promise<void> {
     await this.#sendOrder(buildHotWaterModeRequest(siteId, mode));
+  }
+
+  /** Start a holiday over `window`, or cancel it with both dates at zero. */
+  async sendHoliday(siteId: string, window: HolidayWindow): Promise<void> {
+    await this.#sendOrder(buildHolidayRequest(siteId, window));
   }
 
   async #sendOrder(request: OrderRequest): Promise<void> {

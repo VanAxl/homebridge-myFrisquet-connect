@@ -192,6 +192,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
       boost.dispose();
     }
     this.#hotWater?.dispose();
+    this.#holiday?.dispose();
     this.#outside?.dispose();
   }
 
@@ -337,7 +338,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
       if (this.#holiday) {
         this.#holiday.update(state);
       } else {
-        this.#attach(uuid, "Mode vacances", AccessoryCategory.SENSOR, (accessory) => {
+        this.#attach(uuid, "Mode vacances", AccessoryCategory.SWITCH, (accessory) => {
           this.#holiday = new HolidayAccessory(this, accessory, state);
         });
       }

@@ -166,8 +166,16 @@ write coalescer exists to exploit.
 | `MODE_DERO` | mode change until the next scheduled change |
 | `ACTIVITE_BOOST_Z{n}` | `"1"` or `"0"` |
 | `MODE_ECS` | hot-water mode |
+| `DATE_DEP_VACANCES` | holiday departure, epoch seconds |
+| `DATE_RET_VACANCES` | holiday return, epoch seconds |
 
 `{n}` is the zone's `numero`, not its `identifiant`.
+
+Holiday mode has no key of its own: `MODE_VACANCES` is derived by the boiler
+from the two dates, which are sent together. Both at `"0"` cancel the holiday.
+These two keys come from
+[TheGui01/Frisquet-connect-for-home-assistant](https://github.com/TheGui01/Frisquet-connect-for-home-assistant)
+and have not been verified here.
 
 ### What has actually been verified
 

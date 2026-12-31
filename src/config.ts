@@ -1,7 +1,9 @@
 import type { PlatformConfig } from "homebridge";
 import {
+  DEFAULT_HOLIDAY_DAYS,
   DEFAULT_POLL_INTERVAL_MS,
   DEFAULT_WRITE_DEBOUNCE_MS,
+  MAX_HOLIDAY_DAYS,
   MIN_POLL_INTERVAL_MS,
 } from "./api/const.js";
 
@@ -18,6 +20,8 @@ export type FrisquetConnectConfig = {
   /** Hot-water mode ids to expose; empty means every one the API lists. */
   hotWaterModes: number[];
   exposeHoliday: boolean;
+  /** Length of the holiday started by the HomeKit switch. */
+  holidayDays: number;
   debug: boolean;
 };
 
@@ -38,6 +42,13 @@ const string = (value: unknown): string | undefined => {
 
 const integers = (value: unknown): number[] =>
   Array.isArray(value) ? value.map(Number).filter((entry) => Number.isInteger(entry)) : [];
+
+const holidayDays = (value: unknown): number => {
+  const days = Number(value ?? DEFAULT_HOLIDAY_DAYS);
+  return Number.isInteger(days)
+    ? Math.min(MAX_HOLIDAY_DAYS, Math.max(1, days))
+    : DEFAULT_HOLIDAY_DAYS;
+};
 
 /**
  * Validate and normalise the raw config.json block.
@@ -81,6 +92,7 @@ export const parseConfig = (config: PlatformConfig): FrisquetConnectConfig => {
     exposeHotWater: boolean(config["exposeHotWater"], false),
     hotWaterModes: integers(config["hotWaterModes"]),
     exposeHoliday: boolean(config["exposeHoliday"], false),
+    holidayDays: holidayDays(config["holidayDays"]),
     debug: boolean(config["debug"], false),
   };
 };

@@ -81,7 +81,8 @@ uninstall `homebridge-frisquet-connect` first rather than running both.
 | `exposeBoost` | boolean | `false` | Add a boost switch for each zone that offers one. |
 | `exposeHotWater` | boolean | `false` | Add one switch per hot water mode. |
 | `hotWaterModes` | number[] | all | Hot water modes to show, by ID. The plugin logs the IDs at startup. Include Stop (`5`) to let turning off the active mode stop hot water. |
-| `exposeHoliday` | boolean | `false` | Add a read-only occupancy sensor, triggered while holiday mode is active. |
+| `exposeHoliday` | boolean | `false` | Add a switch for holiday mode. On starts a holiday today, off cancels it. |
+| `holidayDays` | number | `30` | Days a holiday started from HomeKit lasts. Between 1 and 365. |
 | `debug` | boolean | `false` | Promote debug messages to the normal log. |
 
 ### Credentials
@@ -173,7 +174,11 @@ they call is covered in pure form.
   from HomeKit are confirmed within seconds.
 - **One boiler at a time.** An account with several is supported via `siteId`,
   but only the selected boiler is exposed.
-- **Holiday mode is read-only.** The order that switches it on is not known.
+- **Holiday mode has no dates in HomeKit.** The switch starts a holiday today
+  for `holidayDays` days. To pick the dates, use the Frisquet app; the switch
+  then shows on once that holiday has begun.
+- **The holiday and hot water orders are not verified.** They come from another
+  community client and have not been confirmed against a real boiler here.
 - **Not exposed:** the weekly schedule and energy consumption.
 - **No Eve history.** The `fakegato-history` integration was removed in 0.12
   along with the `historyInterval` and `historyDisabled` settings.

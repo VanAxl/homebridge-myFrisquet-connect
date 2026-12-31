@@ -87,3 +87,10 @@ export const ORDER_SETTLE_MS = 15_000;
 
 /** Beyond this, the outside probe reading is stale enough to mark the sensor inactive. */
 export const STALE_READING_MS = 2 * 60 * 60 * 1000;
+
+/**
+ * How long the HomeKit holiday switch sets the boiler away for. A switch has
+ * no return date, so it is long by default: switching it off ends the holiday.
+ */
+export const DEFAULT_HOLIDAY_DAYS = 30;
+export const MAX_HOLIDAY_DAYS = 365;

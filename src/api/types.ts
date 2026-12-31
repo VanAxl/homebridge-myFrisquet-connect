@@ -105,8 +105,10 @@ export const environnementSchema = z.object({
 });
 
 export const vacancesSchema = z.object({
-  DATE_DEP_VACANCES: z.string().nullish(),
-  DATE_RET_VACANCES: z.string().nullish(),
+  // Epoch seconds. Null in the reference capture; accepted as a string or a
+  // number so that a holiday being set can never fail the whole poll.
+  DATE_DEP_VACANCES: z.union([z.string(), z.number()]).nullish(),
+  DATE_RET_VACANCES: z.union([z.string(), z.number()]).nullish(),
   MODE_VACANCES: z.boolean().default(false),
 });
 
@@ -227,12 +229,28 @@ const parseEpochSeconds = (value: string | null | undefined): Date | undefined =
   return Number.isFinite(seconds) ? new Date(seconds * 1000) : undefined;
 };
 
-export const parseSiteState = (site: Site): SiteState => {
+/**
+ * Is a holiday in progress?
+ *
+ * `MODE_VACANCES` is only recomputed on the boiler's uplink, while the dates
+ * are stored as soon as they are written — so a holiday that has just been set
+ * is visible in the dates first.
+ */
+const isOnHoliday = (vacances: Site["vacances"], now: number): boolean => {
+  if (vacances.MODE_VACANCES) {
+    return true;
+  }
+  const departure = Number(vacances.DATE_DEP_VACANCES ?? 0) * 1000;
+  const back = Number(vacances.DATE_RET_VACANCES ?? 0) * 1000;
+  return departure > 0 && departure <= now && now < back;
+};
+
+export const parseSiteState = (site: Site, now: number = Date.now()): SiteState => {
   const model = [site.produit.gamme, site.produit.chaudiere].filter(Boolean).join(" ");
   return {
     outsideTemperature: fromDecidegrees(site.environnement.T_EXT),
     boilerStandby: site.carac_site.CHAUDIERE_EN_VEILLE,
-    onHoliday: site.vacances.MODE_VACANCES,
+    onHoliday: isOnHoliday(site.vacances, now),
     hotWaterMode: site.ecs.MODE_ECS?.id ?? undefined,
     hotWaterModes: site.modes_ecs.flatMap(({ id, nom }) =>
       typeof id === "number" && nom ? [{ id, name: hotWaterModeName(nom) }] : [],
