@@ -16,6 +16,7 @@ import { parseSiteState, parseZoneState, type Site, type SiteRef } from "./api/t
 import { BoostAccessory } from "./accessories/boost-accessory.js";
 import { HolidayAccessory } from "./accessories/holiday-accessory.js";
 import { HotWaterAccessory } from "./accessories/hot-water-accessory.js";
+import { OverrideAccessory } from "./accessories/override-accessory.js";
 import { OutsideTemperatureAccessory } from "./accessories/outside-temperature-accessory.js";
 import { ThermostatAccessory } from "./accessories/thermostat-accessory.js";
 import {
@@ -31,6 +32,7 @@ import {
   HOLIDAY_DEVICE_ID,
   HOT_WATER_DEVICE_ID,
   OUTSIDE_DEVICE_ID,
+  OVERRIDE_DEVICE_ID,
   OUTSIDE_DISPLAY_NAME,
 } from "./util/identity.js";
 import { AccessoryCategory } from "./util/mapping.js";
@@ -55,6 +57,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
 
   #hotWater: HotWaterAccessory | undefined;
   #holiday: HolidayAccessory | undefined;
+  #override: OverrideAccessory | undefined;
   #outside: OutsideTemperatureAccessory | undefined;
   #outsideUuid: string | undefined;
   #client: FrisquetConnectClient | undefined;
@@ -193,6 +196,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
     }
     this.#hotWater?.dispose();
     this.#holiday?.dispose();
+    this.#override?.dispose();
     this.#outside?.dispose();
   }
 
@@ -290,14 +294,14 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
   }
 
   /**
-   * The opt-in accessories: boost, hot water and holiday mode.
+   * The opt-in accessories: boost, hot water, holiday mode and dérogation.
    *
    * Once registered, one stays for as long as its option is on, even if the
    * boiler briefly stops reporting the feature. Pruning on a single odd poll
    * would cost the user its room, scenes and automations.
    */
   #registerExtras(site: Site, seen: Set<string>): void {
-    const { exposeBoost, exposeHotWater, exposeHoliday } = this.options;
+    const { exposeBoost, exposeHotWater, exposeHoliday, exposeOverride } = this.options;
     const state = parseSiteState(site);
 
     for (const zone of exposeBoost ? site.zones : []) {
@@ -340,6 +344,18 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
       } else {
         this.#attach(uuid, "Mode vacances", AccessoryCategory.SWITCH, (accessory) => {
           this.#holiday = new HolidayAccessory(this, accessory, state);
+        });
+      }
+    }
+
+    if (exposeOverride) {
+      const uuid = this.#uuidFor(OVERRIDE_DEVICE_ID);
+      seen.add(uuid);
+      if (this.#override) {
+        this.#override.update(site);
+      } else {
+        this.#attach(uuid, "Dérogation", AccessoryCategory.SWITCH, (accessory) => {
+          this.#override = new OverrideAccessory(this, accessory, site);
         });
       }
     }

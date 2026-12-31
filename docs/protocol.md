@@ -163,13 +163,17 @@ write coalescer exists to exploit.
 | `CONS_RED_Z{n}` | reduced setpoint, decidegrees |
 | `CONS_HG_Z{n}` | frost-protection setpoint, decidegrees |
 | `SELECTEUR_Z{n}` | permanent mode change (5/6/7/8) |
-| `MODE_DERO` | mode change until the next scheduled change |
+| `MODE_DERO` | `"6"` or `"7"`: that mode until the next scheduled change; `"0"` ends it |
 | `ACTIVITE_BOOST_Z{n}` | `"1"` or `"0"` |
 | `MODE_ECS` | hot-water mode |
 | `DATE_DEP_VACANCES` | holiday departure, epoch seconds |
 | `DATE_RET_VACANCES` | holiday return, epoch seconds |
 
 `{n}` is the zone's `numero`, not its `identifiant`.
+
+`MODE_DERO` carries no zone suffix in either of the two community clients that
+send it, so it is taken to apply to the boiler as a whole. It reads back per
+zone, as `DERO: true` with `MODE` set to the forced mode. Not verified here.
 
 Holiday mode has no key of its own: `MODE_VACANCES` is derived by the boiler
 from the two dates, which are sent together. Both at `"0"` cancel the holiday.
@@ -208,8 +212,12 @@ fields even though the write itself lands instantly.
 Writing `CONS_CONF_Z{n}` changes the *scheduled* comfort setpoint permanently,
 whereas a HomeKit user nudging the dial usually means "warmer until I say
 otherwise" — closer to a dérogation (`MODE_DERO`, reflected back as
-`DERO: true`). The plugin currently does the former. Which one the official app
+`DERO: true`). The thermostat does the former. Which one the official app
 sends has not been captured, and is the open question here.
+
+A dérogation is not a temperature, though: `MODE_DERO` only picks confort or
+réduit until the schedule's next change. The plugin exposes it as its own pair
+of switches (`exposeOverride`) rather than folding it into the dial.
 
 ## Rate limiting
 

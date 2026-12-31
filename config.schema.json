@@ -120,6 +120,12 @@
         "maximum": 365,
         "description": "How long a holiday started from HomeKit lasts. The boiler resumes by itself after that; turning the switch off ends it sooner."
       },
+      "exposeOverride": {
+        "title": "Expose the dérogation",
+        "type": "boolean",
+        "default": false,
+        "description": "Adds a Confort and a Réduit switch that force that mode until the schedule's next change. Applies to the zones set to Auto."
+      },
       "debug": {
         "title": "Verbose logging",
         "type": "boolean",
@@ -179,7 +185,8 @@
           "condition": {
             "functionBody": "return model.exposeHoliday === true;"
           }
-        }
+        },
+        "exposeOverride"
       ]
     },
     {

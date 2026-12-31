@@ -20,6 +20,7 @@ export type FrisquetConnectConfig = {
   /** Hot-water mode ids to expose; empty means every one the API lists. */
   hotWaterModes: number[];
   exposeHoliday: boolean;
+  exposeOverride: boolean;
   /** Length of the holiday started by the HomeKit switch. */
   holidayDays: number;
   debug: boolean;
@@ -92,6 +93,7 @@ export const parseConfig = (config: PlatformConfig): FrisquetConnectConfig => {
     exposeHotWater: boolean(config["exposeHotWater"], false),
     hotWaterModes: integers(config["hotWaterModes"]),
     exposeHoliday: boolean(config["exposeHoliday"], false),
+    exposeOverride: boolean(config["exposeOverride"], false),
     holidayDays: holidayDays(config["holidayDays"]),
     debug: boolean(config["debug"], false),
   };

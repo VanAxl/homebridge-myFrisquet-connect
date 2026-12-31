@@ -13,7 +13,7 @@
 
 > A fork of [mgcrea/homebridge-frisquet-connect](https://github.com/mgcrea/homebridge-frisquet-connect)
 > by Olivier Louvignes. It adds the fix that makes HomeKit changes reach the
-> boiler, plus boost, hot water and holiday mode.
+> boiler, plus boost, hot water, holiday mode and the dérogation.
 
 ---
 
@@ -82,6 +82,7 @@ uninstall `homebridge-frisquet-connect` first rather than running both.
 | `exposeHotWater` | boolean | `false` | Add one switch per hot water mode. |
 | `hotWaterModes` | number[] | all | Hot water modes to show, by ID. The plugin logs the IDs at startup. Include Stop (`5`) to let turning off the active mode stop hot water. |
 | `exposeHoliday` | boolean | `false` | Add a switch for holiday mode. On starts a holiday today, off cancels it. |
+| `exposeOverride` | boolean | `false` | Add a Confort and a Réduit switch that force that mode until the schedule's next change (dérogation). |
 | `holidayDays` | number | `30` | Days a holiday started from HomeKit lasts. Between 1 and 365. |
 | `debug` | boolean | `false` | Promote debug messages to the normal log. |
 
@@ -177,7 +178,10 @@ they call is covered in pure form.
 - **Holiday mode has no dates in HomeKit.** The switch starts a holiday today
   for `holidayDays` days. To pick the dates, use the Frisquet app; the switch
   then shows on once that holiday has begun.
-- **The holiday and hot water orders are not verified.** They come from another
+- **The dérogation covers the whole boiler.** Its order names no zone, so it
+  applies to every zone following its schedule, and to none set to a permanent
+  mode.
+- **The holiday, hot water and dérogation orders are not verified.** They come from another
   community client and have not been confirmed against a real boiler here.
 - **Not exposed:** the weekly schedule and energy consumption.
 - **No Eve history.** The `fakegato-history` integration was removed in 0.12

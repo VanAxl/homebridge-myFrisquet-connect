@@ -29,3 +29,4 @@ export const OUTSIDE_DISPLAY_NAME = "Sonde extérieure";
 export const boostDeviceId = (zoneIdentifier: string): string => `${zoneIdentifier}:boost`;
 export const HOT_WATER_DEVICE_ID = "ECS";
 export const HOLIDAY_DEVICE_ID = "VACANCES";
+export const OVERRIDE_DEVICE_ID = "DERO";

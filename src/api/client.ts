@@ -5,6 +5,7 @@ import { ApiError, AuthenticationError, ServiceUnavailableError } from "./errors
 import {
   buildHolidayRequest,
   buildHotWaterModeRequest,
+  buildOverrideRequest,
   buildZoneOrderRequest,
   type OrderRequest,
   type ZoneOrder,
@@ -55,6 +56,11 @@ export class FrisquetConnectClient {
   /** Select one of the site's `modes_ecs`. */
   async sendHotWaterMode(siteId: string, mode: number): Promise<void> {
     await this.#sendOrder(buildHotWaterModeRequest(siteId, mode));
+  }
+
+  /** Force confort (6) or réduit (7) until the next scheduled change; 0 ends it. */
+  async sendOverride(siteId: string, mode: number): Promise<void> {
+    await this.#sendOrder(buildOverrideRequest(siteId, mode));
   }
 
   /** Start a holiday over `window`, or cancel it with both dates at zero. */

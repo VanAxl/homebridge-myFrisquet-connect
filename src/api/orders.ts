@@ -23,7 +23,7 @@ import type { ZoneState } from "./types.js";
  *   - SELECTEUR_Z1  8 → 5 → 8, echoed back on the next read.
  *
  * Following the same pattern but not individually exercised: CONS_RED_Z*,
- * CONS_HG_Z*, ACTIVITE_BOOST_Z*, MODE_ECS, DATE_DEP_VACANCES and
+ * CONS_HG_Z*, ACTIVITE_BOOST_Z*, MODE_ECS, MODE_DERO, DATE_DEP_VACANCES and
  * DATE_RET_VACANCES. A wrong `cle` is accepted with a 200 and then
  * silently dropped, which is why the probe diffs the whole `carac_zone` instead
  * of trusting the status code — re-run it if a write ever appears to do nothing.
@@ -104,6 +104,13 @@ export const buildZoneOrderRequest = (
 /** Hot water belongs to the boiler, not a zone, so its key carries no suffix. */
 export const buildHotWaterModeRequest = (siteId: string, mode: number): OrderRequest =>
   buildRequest(siteId, [{ cle: "MODE_ECS", valeur: String(mode) }]);
+
+/**
+ * A dérogation: confort (6) or réduit (7) until the schedule's next change,
+ * or 0 to end one. Like hot water, the key carries no zone suffix.
+ */
+export const buildOverrideRequest = (siteId: string, mode: number): OrderRequest =>
+  buildRequest(siteId, [{ cle: "MODE_DERO", valeur: String(mode) }]);
 
 /**
  * Holiday mode has no flag of its own to write: the boiler derives it from a
