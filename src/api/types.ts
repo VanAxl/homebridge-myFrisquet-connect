@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { hotWaterModeName, type HotWaterMode } from "../util/hot-water.js";
+import { homeKitName } from "../util/naming.js";
 import { DECIDEGREES_PER_DEGREE } from "./const.js";
 
 /**
@@ -184,7 +185,7 @@ export const parseZoneState = (zone: Zone): ZoneState => {
   return {
     identifier: zone.identifiant,
     number: zone.numero,
-    name: zone.nom ?? zone.identifiant,
+    name: homeKitName(zone.nom ?? zone.identifiant, zone.identifiant),
     ambientTemperature: fromDecidegrees(carac.TAMB),
     targetTemperature: fromDecidegrees(carac.CAMB),
     comfortSetpoint: fromDecidegrees(carac.CONS_CONF),

@@ -36,6 +36,7 @@ import {
   OUTSIDE_DISPLAY_NAME,
 } from "./util/identity.js";
 import { AccessoryCategory } from "./util/mapping.js";
+import { homeKitName } from "./util/naming.js";
 
 /**
  * Dynamic platform: discovers every heating zone on the boiler and keeps them
@@ -277,6 +278,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
     if (cached) {
       this.log.info(`Restoring zone ${state.name}`);
       this.#stripLegacyServices(cached);
+      this.#repairNames(cached, state.name);
       this.#zones.set(uuid, new ThermostatAccessory(this, cached, site, zone));
       this.api.updatePlatformAccessories([cached]);
       return;
@@ -316,7 +318,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
         existing.update(zone);
         continue;
       }
-      const name = `Boost ${zone.nom ?? zone.identifiant}`;
+      const name = `Boost ${parseZoneState(zone).name}`;
       this.#attach(uuid, name, AccessoryCategory.SWITCH, (accessory) => {
         this.#boosts.set(uuid, new BoostAccessory(this, accessory, site, zone));
       });
@@ -374,6 +376,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
   ): void {
     const cached = this.#cached.get(uuid);
     if (cached) {
+      this.#repairNames(cached, name);
       this.log.info(`Restoring ${cached.displayName}`);
       setup(cached);
       this.api.updatePlatformAccessories([cached]);
@@ -449,6 +452,7 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
     if (cached) {
       this.log.info("Restoring the outside temperature sensor");
       this.#stripLegacyServices(cached);
+      this.#repairNames(cached, OUTSIDE_DISPLAY_NAME);
       this.#outside = new OutsideTemperatureAccessory(this, cached, site);
       this.api.updatePlatformAccessories([cached]);
       return;
@@ -463,6 +467,36 @@ export class FrisquetConnectPlatform implements DynamicPlatformPlugin {
     this.#outside = new OutsideTemperatureAccessory(this, accessory, site);
     this.#publish(accessory);
     this.#cached.set(uuid, accessory);
+  }
+
+  /**
+   * Rewrite any name HomeKit would reject on an accessory restored from cache.
+   *
+   * New accessories are born with a clean name. One cached by an earlier
+   * version keeps whatever it was given, and a single bad name is enough for
+   * the Home app to stop taking updates from the bridge.
+   */
+  #repairNames(accessory: PlatformAccessory, name: string): void {
+    const displayName = homeKitName(accessory.displayName, name);
+    if (displayName !== accessory.displayName) {
+      this.log.info(`Renaming ${accessory.displayName} to ${displayName} for HomeKit`);
+      accessory.updateDisplayName(displayName);
+    }
+    const { Name, ConfiguredName } = this.Characteristic;
+    for (const service of accessory.services) {
+      for (const characteristic of service.characteristics) {
+        const isName =
+          characteristic.UUID === Name.UUID || characteristic.UUID === ConfiguredName.UUID;
+        const value = characteristic.value;
+        if (!isName || typeof value !== "string") {
+          continue;
+        }
+        const repaired = homeKitName(value, displayName);
+        if (repaired !== value) {
+          characteristic.updateValue(repaired);
+        }
+      }
+    }
   }
 
   /**
